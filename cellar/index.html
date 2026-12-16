@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellar Builder | Gisel Lopez</title>
+<meta name="description" content="A simple method for building a wine cellar on purpose: four tiers, a buying rule, a cellar log and a tasting note template.">
+<link rel="stylesheet" href="../assets/site.css">
+<script data-goatcounter="https://gisellopez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="name" href="../">Gisel Lopez</a>
+  <nav><a href="../#tools">Tools</a><a href="../#interests">Interests</a></nav>
+</header>
+<main>
+<h1>Cellar Builder</h1>
+<p class="lede">Build a wine cellar on purpose, not by accident.</p>
+
+<p>Most cellars grow from gifts and impulse buys. This method gives every bottle a reason to be there: a tier, a quantity and a window to drink it. Use it on paper, in a spreadsheet, or hand the prompt below to your AI assistant and let it build your plan with you.</p>
+
+<div class="btns">
+  <button onclick="downloadText('log','cellar-log.csv','download-cellar-log','text/csv')">Download the cellar log</button>
+  <button class="alt" onclick="copyFrom('prompt','copy-cellar-prompt')">Copy the AI prompt</button>
+</div>
+
+<h2>1. Four tiers</h2>
+<table>
+  <tr><th>Tier</th><th>What it is</th></tr>
+  <tr><td><b>Grail</b></td><td>A few bottles you would wait years for. Buy only when the right one appears at the right price.</td></tr>
+  <tr><td><b>Cellar Core</b></td><td>The heart of the cellar: wines worth aging and opening over the next decade.</td></tr>
+  <tr><td><b>Value</b></td><td>Under a price you set. Everyday bottles and the gifting shelf.</td></tr>
+  <tr><td><b>The Hunt</b></td><td>Wines you will rarely find for sale. Learn to recognize them on sight at a tasting, a list or an auction.</td></tr>
+</table>
+
+<h2>2. One buying rule</h2>
+<ul class="plain">
+  <li><b>1 bottle</b> to learn a wine.</li>
+  <li><b>2 bottles</b> if it can age: one now, one later, and compare.</li>
+  <li><b>6 or more</b> only in the original wooden case, and only if you are buying to hold.</li>
+  <li><b>At auction,</b> set your ceiling before bidding, including fees and shipping, and keep it.</li>
+</ul>
+
+<h2>3. Decide your balance</h2>
+<p>Pick a rough mix before you buy: how much old world and new world, which three or four regions anchor the cellar, and what share of your budget each tier gets. Revisit it once a year.</p>
+
+<h2>4. Keep a log</h2>
+<p>One row per wine. The download above is a blank template you can open in any spreadsheet.</p>
+<pre id="log">Wine,Producer,Vintage,Region,Tier,Quantity,Bought from,Price per bottle,Drink from,Drink by,Location in cellar,Notes
+</pre>
+
+<h2>5. Taste with a template</h2>
+<pre id="note">Date:
+Wine, producer, vintage:
+Where and with whom:
+Look:
+Nose:
+Palate (sweetness, acidity, tannin, body, finish):
+One word for it:
+Would I buy again? How many?
+Drink now, hold, or done?</pre>
+
+<h2>The AI prompt</h2>
+<p class="note">Paste this into your AI assistant to build your own cellar plan.</p>
+<pre id="prompt">You are helping me build a wine cellar on purpose. Use this method.
+
+Tiers: Grail (rare bottles I would wait years for), Cellar Core (wines to age and open over the next decade), Value (under a price I set, for everyday and gifts), The Hunt (wines rarely for sale that I want to recognize on sight).
+
+Buying rule: 1 bottle to learn a wine, 2 if it can age, 6 or more only in the original wooden case and only if buying to hold. At auction, set a ceiling including fees and shipping before bidding.
+
+Steps:
+1. Ask me what I already own, my budget per year, the price limit for Value, and which regions and styles I love or want to learn.
+2. Propose a balance: old world vs new world, three or four anchor regions, and the share of budget per tier.
+3. Draft a buy list by tier with a reason for each wine and a drinking window. Mark anything you are unsure about and check current prices before I buy.
+4. Keep my cellar log with these columns: Wine, Producer, Vintage, Region, Tier, Quantity, Bought from, Price per bottle, Drink from, Drink by, Location in cellar, Notes.
+5. Each quarter, tell me what is entering its drinking window and what to open next.
+
+Never buy anything for me without my approval.</pre>
+
+<h2>Feedback</h2>
+<p>Used it? I would love to hear what worked and what did not. <a href="mailto:giselvlopez8@gmail.com?subject=Feedback%20on%20Cellar%20Builder">Email me</a> and I will use it to improve the tool.</p>
+</main>
+<footer>
+  <span><a href="https://www.linkedin.com/in/giselvlopez/">LinkedIn</a></span>
+  <span>Views are my own. &copy; 2026 Gisel Lopez</span>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
