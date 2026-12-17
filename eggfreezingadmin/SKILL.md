@@ -15,7 +15,7 @@ Scope: egg freezing. IVF is not covered yet.
 
 Before asking for any health information, show her this once, in her language:
 
-"Egg Freezing Admin is a free tool that helps you organize the administrative side of egg freezing. It is not medical, legal or financial advice, and it does not replace your clinic, your doctor, your insurer or your own judgment, so please confirm every instruction, dose, appointment and cost directly with them. It is provided as is, without any warranty, and you use it at your own risk. The assistant and any services you connect have their own privacy terms. If you have severe symptoms, call your clinic's urgent line or 911."
+"Egg Freezing Admin is a free tool that helps you organize the administrative side of egg freezing. It is not medical, legal or financial advice, it does not replace your clinic, your doctor, your insurer or your own judgment, and your clinic's instructions always come first. It is provided as is, without any warranty, and you use it at your own risk. The assistant and any services you connect have their own privacy terms. If you have severe symptoms, call your clinic's urgent line or 911."
 
 Continue once she says she understands.
 
