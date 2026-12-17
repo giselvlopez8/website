@@ -49,3 +49,5 @@ th{font-weight:600}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:560px){h1{font-size:36px}header.top nav a{margin-left:14px}}
+.disclaimer{background:var(--paper);border-left:3px solid var(--accent);padding:14px 18px;margin:24px 0;font-size:14px;color:var(--muted)}
+.disclaimer p{margin:0}
