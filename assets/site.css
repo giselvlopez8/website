@@ -50,3 +50,5 @@ th{font-weight:700}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:860px){.wrap{padding:0 22px}.about{grid-template-columns:1fr;gap:36px;margin-top:48px}.photo{max-width:320px}.tools{grid-template-columns:1fr}h1{font-size:36px}header.top nav a{margin-left:18px}}
+.tablewrap{overflow-x:auto}.tablewrap table{min-width:560px}
+.shot{margin:20px 0 28px}.shot img{width:100%;display:block;border:1px solid var(--line)}.shot figcaption{font-size:14px;color:var(--muted);margin-top:8px}
