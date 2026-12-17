@@ -22,64 +22,172 @@
 <p class="lede">Classifying a cellar</p>
 
 <p>Most cellars are a mix of gifts, impulse buys and bottles no one remembers buying. A great bottle gets opened on an ordinary Tuesday, or kept past its prime. This method sorts each bottle into one of four tiers, sets how many to buy, and records when to open it.</p>
+<p>Copy the prompt into your AI assistant and it builds you a personal cellar dashboard with a buy list already filled with my favorites. Photograph your bottles and it reads the labels, classifies each one and tells you what to drink now and what to hold.</p>
 
 <div class="btns">
-  <button onclick="downloadText('log','cellar-log.csv','download-cellar-log','text/csv')">Download the cellar log</button>
-  <button class="alt" onclick="copyFrom('prompt','copy-cellar-prompt')">Copy the AI prompt</button>
+  <button onclick="copyFrom('prompt','copy-cellar-prompt')">Copy the prompt</button>
+  <button class="alt" onclick="downloadText('seedcsv','cellar-seed-list.csv','download-cellar-seed','text/csv')">Download the seed list</button>
 </div>
 
-<h2>1. Four tiers</h2>
-<table>
-  <tr><th>Tier</th><th>What it is</th></tr>
-  <tr><td><b>Grail</b></td><td>The few bottles you would wait years for. Buy one only when it appears at the right price.</td></tr>
-  <tr><td><b>Cellar Core</b></td><td>Wines to age and open over the next ten years.</td></tr>
-  <tr><td><b>Value</b></td><td>Bottles under a price you set, for weeknights and gifts.</td></tr>
-  <tr><td><b>The Hunt</b></td><td>Wines you will rarely see for sale. Learn to recognize them at tastings and auctions.</td></tr>
-</table>
-
-<h2>2. One buying rule</h2>
+<h2>What the dashboard does</h2>
+<figure class="shot"><img src="../assets/cellar-dashboard.jpg" alt="Sample cellar dashboard with counts for drink now, hold, window closing and still to buy"><figcaption>A sample dashboard built from the prompt, with sample data.</figcaption></figure>
 <ul class="plain">
-  <li><b>1 bottle</b> to learn a wine.</li>
-  <li><b>2 bottles</b> if it can age: one now, one later, and compare.</li>
-  <li><b>6 or more</b> only in the original wooden case, and only if you are buying to hold.</li>
-  <li><b>At auction,</b> set your ceiling before bidding, including fees and shipping, and keep it.</li>
+  <li>Keeps your cellar grouped by gift role, with a drinking window and a pairing for every bottle.</li>
+  <li>Starts your buy list from the seed below, and moves a wine into your cellar once you mark it acquired.</li>
+  <li>Shows what to drink now, what to hold, which windows are closing and what is still to buy.</li>
+  <li>Adds bottles from photos of their labels, after you confirm each one.</li>
 </ul>
 
-<h2>3. Decide your balance</h2>
-<p>Decide the mix before you buy. How much old world and how much new world. Which three or four regions anchor the cellar. What share of the budget goes to each tier. Look at it again once a year.</p>
+<h2>The buying rule</h2>
+<ul class="plain">
+  <li><b>1 bottle</b> to learn a wine.</li>
+  <li><b>2 bottles</b> if it can age, one young and one at peak.</li>
+  <li><b>6 or more</b> only in the original wooden case, and only to invest.</li>
+  <li><b>At auction</b> set your ceiling before bidding, including fees, and keep it.</li>
+</ul>
 
-<h2>4. Keep a log</h2>
-<p>Keep one row per wine. The download above is a blank template that opens in any spreadsheet.</p>
-<pre id="log">Wine,Producer,Vintage,Region,Tier,Quantity,Bought from,Price per bottle,Drink from,Drink by,Location in cellar,Notes
+<p class="note">The seed list has my favorites.</p>
+
+<pre id="prompt" hidden>You are helping me build my own wine cellar dashboard. Build it as an interactive app (for example a Claude artifact, a ChatGPT canvas or a single HTML page), keep my data in my own app or files, and give me a way to export it.
+
+THE APP HAS FOUR TABS
+1. My cellar: every bottle I own, grouped by gift role, with vintage, region, tier, drinking window, quantity, one pairing, and buttons to mark a bottle opened or gifted. Include search and filters for Drink now, Hold and Unopened.
+2. Buy list: start from the seed list at the end. Group it by tier, show indicative price, retail or auction, how many to buy and the drinking window, with filters for Retail, Auction, Drinking now and Still to buy. When I mark a wine acquired, it moves into My cellar.
+3. Dashboard: counts and short lists for Drink now, Hold, Window closing (ends within a year), Past peak and Still to buy, plus bottles in the cellar, bottles opened, bottles gifted and estimated spend on the buy list.
+4. Method: the rules below.
+
+ADDING BOTTLES FROM PHOTOS
+When I send photos of bottles or labels, read the producer, wine, vintage and region from each label. If something is unreadable, ask me instead of guessing. For each bottle suggest a tier, a gift role, a drinking window and one pairing, and mark those as your estimates. Show me the list and add the bottles only after I confirm.
+
+TIERS
+The Spectaculars: perfect and near perfect wines, $500 and up, mostly auction.
+The Cellar Core: roughly $150 to $800, mostly retail, built to age.
+The Value Tier: high scores under about $150, the best gifting shelf.
+The Hunt: effectively unbuyable, listed to recognize at auction.
+
+GIFT ROLES
+Statement: impresses anyone, including people who do not drink wine.
+Insider: impresses people who know wine.
+Nice gift: safe and generous for hosts and colleagues.
+Party pour: for bringing and opening, never for wrapping.
+Keep: for me.
+
+METHOD
+1 bottle to learn a wine and take a note.
+2 bottles if it can age: one young, one at peak.
+6 or more only in the original wooden case, only to invest, stored professionally with receipts kept.
+At auction, set a per bottle ceiling including fees before bidding, and walk away above it.
+Gift by matching the tier to the person, not the occasion.
+
+RULES
+Prices are indicative and dated; check current prices before I buy, and look up current critic scores only when I ask. Mark every estimate as an estimate. Never buy, bid or order anything for me. Check that the seller can ship to my state.
+
+SEED LIST
+Tier | Wine | Vintage | Indicative price | Where | Qty | Drinking window | Pairing | Source
+The Spectaculars | Penfolds Grange | 2008 | $850 | auction | buy 2 | 2020 to 2050 | Braised short rib or aged ribeye. | Wine Spectator events
+The Spectaculars | Penfolds Grange | 1998 | $850 | auction | buy 1 | 2010 to 2040 | Lamb shoulder with black pepper. | Wine Spectator events
+The Spectaculars | Château Cheval Blanc, St.-Émilion | 2009 | $800 | auction | buy 2 | 2020 to 2045 | Duck breast or truffles. | Wine Spectator events
+The Spectaculars | Château Haut-Brion, Pessac-Léognan | 2009 | $900 | auction | buy 1 | 2020 to 2045 | Roast squab or mushroom risotto. | Wine Spectator events
+The Spectaculars | Dominio de Pingus, Ribera del Duero | 2016 | $1100 | auction | buy 1 | 2026 to 2046 | Suckling pig or lamb chops. | Wine Spectator events
+The Cellar Core | Penfolds Grange | 2010 | $750 | retail | buy 2 | 2028 to 2055 | Anticuchos or char grilled beef. | Wine Spectator events
+The Cellar Core | E. Guigal Côte-Rôtie La Landonne | 2020 | $550 | retail | buy 2 | 2030 to 2058 | Venison or lamb with olives. | Wine Spectator events
+The Cellar Core | Tenuta San Guido Sassicaia, Bolgheri | 2015 | $300 | retail | buy 2 | 2023 to 2043 | Bistecca alla fiorentina. | Wine Spectator events
+The Cellar Core | Dominus Estate, Napa Valley | 2018 | $300 | retail | buy 2 | 2028 to 2050 | Dry aged NY strip. | Wine Spectator events
+The Cellar Core | Château Léoville Las Cases, St.-Julien | 2016 | $300 | retail | buy 2 | 2030 to 2058 | Rack of lamb with rosemary. | Wine Spectator events
+The Cellar Core | E. Guigal Côte-Rôtie La Mouline | 2020 | $450 | retail | buy 1 | 2028 to 2050 | Roast duck. | Wine Spectator events
+The Cellar Core | Château Palmer, Margaux | 2015 | $380 | retail | buy 2 | 2027 to 2050 | Beef Wellington or seared duck. | Wine Spectator events
+The Cellar Core | Bodegas Muga Aro, Rioja | 2010 | $275 | retail | buy 2 | 2022 to 2036 | Lamb ribs. | Wine Spectator events
+The Cellar Core | Viñedos de Páganos La Nieta, Rioja | 2023 | $225 | retail | buy 2 | 2028 to 2045 | Aged beef chop, Basque style. | Wine Spectator events
+The Cellar Core | Aubert Chardonnay UV-SL Vineyard | 2023 | $175 | auction | buy 1 | 2026 to 2033 | Lobster with butter. | Wine Spectator events
+The Cellar Core | Piper-Heidsieck Rare Champagne | 2013 | $250 | retail | buy 1 | 2024 to 2036 | Fried chicken or caviar. | Wine Spectator events
+The Cellar Core | Opus One, Napa Valley | 2021 | $400 | retail | buy 2 | 2028 to 2050 | Filet with bordelaise. | Wine Spectator events
+The Cellar Core | Château Mouton-Rothschild, Pauillac | 2012 | $450 | auction | buy 1 | 2022 to 2042 | Côte de boeuf. | Wine Spectator events
+The Cellar Core | Gaja Barbaresco | 2021 | $280 | retail | buy 1 | 2028 to 2050 | Mushroom pasta or white truffle. | Wine Spectator events
+The Cellar Core | Louis Latour Corton-Charlemagne | 2018 | $200 | retail | buy 1 | 2023 to 2032 | Roast chicken with morels. | Wine Spectator events
+The Cellar Core | M. Chapoutier Hermitage Le Méal | 2020 | $300 | retail | buy 1 | 2028 to 2050 | Peppered venison. | Wine Spectator events
+The Cellar Core | Quintessa, Rutherford | 2021 | $200 | retail | buy 1 | 2027 to 2045 | Herb crusted lamb. | Wine Spectator events
+The Cellar Core | Beaulieu Georges de Latour Private Reserve | 2021 | $200 | retail | buy 1 | 2027 to 2045 | Prime rib. | Wine Spectator events
+The Cellar Core | Château Palmer, Margaux | 2005 | $500 | auction | buy 2 | 2018 to 2045 | Roast beef with jus. | Wine Spectator events
+The Cellar Core | Château Lafite Rothschild, Pauillac | 2012 | $550 | auction | buy 1 | 2022 to 2042 | Lamb noisettes. | Wine Spectator events
+The Cellar Core | Morisoli Vineyard Cabernet Sauvignon, Rutherford | 2021 | $210 | retail | buy 2 | 2028 to 2045 (estimate) | Ribeye or lamb chops. | Bar Pilar
+The Cellar Core | Domaine de la Grange des Pères Rouge, Pays d&#x27;Hérault | 2022 | $210 | retail | buy 2 | 2028 to 2045 (estimate) | Lamb with herbs or cassoulet. | Bar Pilar
+The Cellar Core | Grace Family Vineyards Cabernet Sauvignon, Napa Valley | 2019 | $650 | auction | buy 1 | 2027 to 2045 (estimate) | Prime rib. | Bar Pilar
+The Cellar Core | Macdonald Oakville Cabernet Sauvignon | 2022 | $600 | retail | buy 2 | 2028 to 2045 (estimate) | Dry aged steak. | Bar Pilar
+The Value Tier | Marchesi Antinori Tignanello | 2021 | $150 | retail | buy 2 | 2027 to 2045 | Wild boar ragu. | Wine Spectator events
+The Value Tier | Viña Don Melchor, Puente Alto | 2021 | $130 | retail | buy 2 | 2026 to 2040 | Lomo saltado. | Wine Spectator events
+The Value Tier | Argiano Brunello di Montalcino | 2020 | $90 | retail | buy 2 | 2027 to 2042 | Pappardelle with duck ragu. | Wine Spectator events
+The Value Tier | G.D. Vajra Barolo Albe | 2020 | $45 | retail | buy 2 | 2026 to 2036 | Braised beef cheek. | Wine Spectator events
+The Value Tier | Antinori Cervaro della Sala | 2023 | $45 | retail | buy 1 | 2025 to 2031 | Causa limeña or roast chicken. | Wine Spectator events
+The Value Tier | Seghesio Zinfandel, Sonoma County | 2022 | $26 | retail | buy 1 | 2024 to 2029 | Barbecue. | Wine Spectator events
+The Value Tier | Bérêche et Fils Campania Remensis Rosé Champagne | 2019 | $125 | retail | buy 1 | 2024 to 2035 (estimate) | Salmon tartare or roast duck. | Bar Pilar
+The Value Tier | Racines Grand Reserve Sparkling, Sta. Rita Hills | NV | $75 | retail | buy 1 | 2024 to 2030 (estimate) | Tempura or fried chicken. | Bar Pilar
+The Value Tier | Sandhi Bentrock Chardonnay, Sta. Rita Hills | 2022 | $50 | retail | buy 1 | 2025 to 2033 (estimate) | Ceviche or roast chicken. | Bar Pilar
+The Value Tier | Tyler Mae Estate Chardonnay, Sta. Rita Hills | 2024 | $80 | retail | buy 1 | 2026 to 2034 (estimate) | Uni pasta or scallops. | Bar Pilar
+The Value Tier | Lady of the Sunshine Stolpman Vineyard Sauvignon Blanc | 2024 | $40 | retail | buy 1 | 2025 to 2028 (estimate) | Tiradito or goat cheese salad. | Bar Pilar
+The Value Tier | Farm Cottage Trout Gulch Pinot Noir, Santa Cruz Mountains | 2023 | $45 | retail | buy 1 | 2025 to 2031 (estimate) | Mushroom dishes or salmon. | Bar Pilar
+The Value Tier | Sandhi White Buffalo Land Trust Pinot Noir | 2023 | $60 | retail | buy 1 | 2025 to 2032 (estimate) | Roast pork or duck. | Bar Pilar
+The Value Tier | Piedrasassi Syrah, Santa Barbara County | 2022 | $40 | retail | buy 2 | 2025 to 2035 (estimate) | Peppered lamb or anticuchos. | Bar Pilar
+The Value Tier | Sandlands Zinfandel, Lodi | 2023 | $35 | retail | buy 1 | 2025 to 2033 (estimate) | Barbecue or braised short rib. | Bar Pilar
+The Value Tier | Morisoli Vineyard Plinio&#x27;s Block Zinfandel, Rutherford | 2023 | $80 | retail | buy 2 | 2026 to 2038 (estimate) | Lomo saltado or grilled sausages. | Bar Pilar
+The Value Tier | Théo Dancer Savagnin Jurassique, Jura | 2023 | $95 | retail | buy 1 | 2026 to 2035 (estimate) | Comté or roast chicken with morels. | Bar Pilar
+The Hunt | Marqués de Riscal Reserva Médoc, Rioja | 1956 | $800 | auction | buy 0 | 1975 to 2030 | Jamón ibérico. | Wine Spectator events
+The Hunt | Château Palmer Historical XIXth Century Wine | 2023 | $450 | auction | buy 0 | 2026 to 2040 | Serve blind. | Wine Spectator events
+The Hunt | Opus One, Napa Valley | 1980 | $500 | auction | buy 0 | 1990 to 2026 | Soft cheeses. | Wine Spectator events
+The Hunt | Penfolds Grange | 1990 | $500 | auction | buy 0 | 2005 to 2035 | Slow lamb shoulder. | Wine Spectator events
+
+Wines with source Bar Pilar are recommendations from Pilar Brito&#x27;s Bar Pilar newsletter (barpilarr.substack.com); their prices are December 2026 retail and their drinking windows are estimates.</pre>
+<pre id="seedcsv" hidden>Source,Tier,Wine,Vintage,Indicative price USD,Where,Buy qty,Drinking window,Pairing
+Wine Spectator events,The Spectaculars,Penfolds Grange,2008,850,auction,2,2020 to 2050,Braised short rib or aged ribeye.
+Wine Spectator events,The Spectaculars,Penfolds Grange,1998,850,auction,1,2010 to 2040,Lamb shoulder with black pepper.
+Wine Spectator events,The Spectaculars,&quot;Château Cheval Blanc, St.-Émilion&quot;,2009,800,auction,2,2020 to 2045,Duck breast or truffles.
+Wine Spectator events,The Spectaculars,&quot;Château Haut-Brion, Pessac-Léognan&quot;,2009,900,auction,1,2020 to 2045,Roast squab or mushroom risotto.
+Wine Spectator events,The Spectaculars,&quot;Dominio de Pingus, Ribera del Duero&quot;,2016,1100,auction,1,2026 to 2046,Suckling pig or lamb chops.
+Wine Spectator events,The Cellar Core,Penfolds Grange,2010,750,retail,2,2028 to 2055,Anticuchos or char grilled beef.
+Wine Spectator events,The Cellar Core,E. Guigal Côte-Rôtie La Landonne,2020,550,retail,2,2030 to 2058,Venison or lamb with olives.
+Wine Spectator events,The Cellar Core,&quot;Tenuta San Guido Sassicaia, Bolgheri&quot;,2015,300,retail,2,2023 to 2043,Bistecca alla fiorentina.
+Wine Spectator events,The Cellar Core,&quot;Dominus Estate, Napa Valley&quot;,2018,300,retail,2,2028 to 2050,Dry aged NY strip.
+Wine Spectator events,The Cellar Core,&quot;Château Léoville Las Cases, St.-Julien&quot;,2016,300,retail,2,2030 to 2058,Rack of lamb with rosemary.
+Wine Spectator events,The Cellar Core,E. Guigal Côte-Rôtie La Mouline,2020,450,retail,1,2028 to 2050,Roast duck.
+Wine Spectator events,The Cellar Core,&quot;Château Palmer, Margaux&quot;,2015,380,retail,2,2027 to 2050,Beef Wellington or seared duck.
+Wine Spectator events,The Cellar Core,&quot;Bodegas Muga Aro, Rioja&quot;,2010,275,retail,2,2022 to 2036,Lamb ribs.
+Wine Spectator events,The Cellar Core,&quot;Viñedos de Páganos La Nieta, Rioja&quot;,2023,225,retail,2,2028 to 2045,&quot;Aged beef chop, Basque style.&quot;
+Wine Spectator events,The Cellar Core,Aubert Chardonnay UV-SL Vineyard,2023,175,auction,1,2026 to 2033,Lobster with butter.
+Wine Spectator events,The Cellar Core,Piper-Heidsieck Rare Champagne,2013,250,retail,1,2024 to 2036,Fried chicken or caviar.
+Wine Spectator events,The Cellar Core,&quot;Opus One, Napa Valley&quot;,2021,400,retail,2,2028 to 2050,Filet with bordelaise.
+Wine Spectator events,The Cellar Core,&quot;Château Mouton-Rothschild, Pauillac&quot;,2012,450,auction,1,2022 to 2042,Côte de boeuf.
+Wine Spectator events,The Cellar Core,Gaja Barbaresco,2021,280,retail,1,2028 to 2050,Mushroom pasta or white truffle.
+Wine Spectator events,The Cellar Core,Louis Latour Corton-Charlemagne,2018,200,retail,1,2023 to 2032,Roast chicken with morels.
+Wine Spectator events,The Cellar Core,M. Chapoutier Hermitage Le Méal,2020,300,retail,1,2028 to 2050,Peppered venison.
+Wine Spectator events,The Cellar Core,&quot;Quintessa, Rutherford&quot;,2021,200,retail,1,2027 to 2045,Herb crusted lamb.
+Wine Spectator events,The Cellar Core,Beaulieu Georges de Latour Private Reserve,2021,200,retail,1,2027 to 2045,Prime rib.
+Wine Spectator events,The Cellar Core,&quot;Château Palmer, Margaux&quot;,2005,500,auction,2,2018 to 2045,Roast beef with jus.
+Wine Spectator events,The Cellar Core,&quot;Château Lafite Rothschild, Pauillac&quot;,2012,550,auction,1,2022 to 2042,Lamb noisettes.
+Bar Pilar,The Cellar Core,&quot;Morisoli Vineyard Cabernet Sauvignon, Rutherford&quot;,2021,210,retail,2,2028 to 2045 (estimate),Ribeye or lamb chops.
+Bar Pilar,The Cellar Core,&quot;Domaine de la Grange des Pères Rouge, Pays d&#x27;Hérault&quot;,2022,210,retail,2,2028 to 2045 (estimate),Lamb with herbs or cassoulet.
+Bar Pilar,The Cellar Core,&quot;Grace Family Vineyards Cabernet Sauvignon, Napa Valley&quot;,2019,650,auction,1,2027 to 2045 (estimate),Prime rib.
+Bar Pilar,The Cellar Core,Macdonald Oakville Cabernet Sauvignon,2022,600,retail,2,2028 to 2045 (estimate),Dry aged steak.
+Wine Spectator events,The Value Tier,Marchesi Antinori Tignanello,2021,150,retail,2,2027 to 2045,Wild boar ragu.
+Wine Spectator events,The Value Tier,&quot;Viña Don Melchor, Puente Alto&quot;,2021,130,retail,2,2026 to 2040,Lomo saltado.
+Wine Spectator events,The Value Tier,Argiano Brunello di Montalcino,2020,90,retail,2,2027 to 2042,Pappardelle with duck ragu.
+Wine Spectator events,The Value Tier,G.D. Vajra Barolo Albe,2020,45,retail,2,2026 to 2036,Braised beef cheek.
+Wine Spectator events,The Value Tier,Antinori Cervaro della Sala,2023,45,retail,1,2025 to 2031,Causa limeña or roast chicken.
+Wine Spectator events,The Value Tier,&quot;Seghesio Zinfandel, Sonoma County&quot;,2022,26,retail,1,2024 to 2029,Barbecue.
+Bar Pilar,The Value Tier,Bérêche et Fils Campania Remensis Rosé Champagne,2019,125,retail,1,2024 to 2035 (estimate),Salmon tartare or roast duck.
+Bar Pilar,The Value Tier,&quot;Racines Grand Reserve Sparkling, Sta. Rita Hills&quot;,NV,75,retail,1,2024 to 2030 (estimate),Tempura or fried chicken.
+Bar Pilar,The Value Tier,&quot;Sandhi Bentrock Chardonnay, Sta. Rita Hills&quot;,2022,50,retail,1,2025 to 2033 (estimate),Ceviche or roast chicken.
+Bar Pilar,The Value Tier,&quot;Tyler Mae Estate Chardonnay, Sta. Rita Hills&quot;,2024,80,retail,1,2026 to 2034 (estimate),Uni pasta or scallops.
+Bar Pilar,The Value Tier,Lady of the Sunshine Stolpman Vineyard Sauvignon Blanc,2024,40,retail,1,2025 to 2028 (estimate),Tiradito or goat cheese salad.
+Bar Pilar,The Value Tier,&quot;Farm Cottage Trout Gulch Pinot Noir, Santa Cruz Mountains&quot;,2023,45,retail,1,2025 to 2031 (estimate),Mushroom dishes or salmon.
+Bar Pilar,The Value Tier,Sandhi White Buffalo Land Trust Pinot Noir,2023,60,retail,1,2025 to 2032 (estimate),Roast pork or duck.
+Bar Pilar,The Value Tier,&quot;Piedrasassi Syrah, Santa Barbara County&quot;,2022,40,retail,2,2025 to 2035 (estimate),Peppered lamb or anticuchos.
+Bar Pilar,The Value Tier,&quot;Sandlands Zinfandel, Lodi&quot;,2023,35,retail,1,2025 to 2033 (estimate),Barbecue or braised short rib.
+Bar Pilar,The Value Tier,&quot;Morisoli Vineyard Plinio&#x27;s Block Zinfandel, Rutherford&quot;,2023,80,retail,2,2026 to 2038 (estimate),Lomo saltado or grilled sausages.
+Bar Pilar,The Value Tier,&quot;Théo Dancer Savagnin Jurassique, Jura&quot;,2023,95,retail,1,2026 to 2035 (estimate),Comté or roast chicken with morels.
+Wine Spectator events,The Hunt,&quot;Marqués de Riscal Reserva Médoc, Rioja&quot;,1956,800,auction,0,1975 to 2030,Jamón ibérico.
+Wine Spectator events,The Hunt,Château Palmer Historical XIXth Century Wine,2023,450,auction,0,2026 to 2040,Serve blind.
+Wine Spectator events,The Hunt,&quot;Opus One, Napa Valley&quot;,1980,500,auction,0,1990 to 2026,Soft cheeses.
+Wine Spectator events,The Hunt,Penfolds Grange,1990,500,auction,0,2005 to 2035,Slow lamb shoulder.
 </pre>
-
-<h2>5. Taste with a template</h2>
-<pre id="note">Date:
-Wine, producer, vintage:
-Where and with whom:
-Look:
-Nose:
-Palate (sweetness, acidity, tannin, body, finish):
-One word for it:
-Would I buy again? How many?
-Drink now, hold, or done?</pre>
-
-<h2>The AI prompt</h2>
-<p class="note">Paste this into your AI assistant to build your own plan.</p>
-<pre id="prompt">You are helping me build a wine cellar on purpose. Use this method.
-
-Tiers: Grail (rare bottles I would wait years for), Cellar Core (wines to age and open over the next decade), Value (under a price I set, for everyday and gifts), The Hunt (wines rarely for sale that I want to recognize on sight).
-
-Buying rule: 1 bottle to learn a wine, 2 if it can age, 6 or more only in the original wooden case and only if buying to hold. At auction, set a ceiling including fees and shipping before bidding.
-
-Steps:
-1. Ask me what I already own, my budget per year, the price limit for Value, and which regions and styles I love or want to learn.
-2. Propose a balance: old world vs new world, three or four anchor regions, and the share of budget per tier.
-3. Draft a buy list by tier with a reason for each wine and a drinking window. Mark anything you are unsure about and check current prices before I buy.
-4. Keep my cellar log with these columns: Wine, Producer, Vintage, Region, Tier, Quantity, Bought from, Price per bottle, Drink from, Drink by, Location in cellar, Notes.
-5. Each quarter, tell me what is entering its drinking window and what to open next.
-
-Never buy anything for me without my approval.</pre>
 
 <h2>Feedback</h2>
 <p>Feedback is a gift. I would love to learn how to make this tool better, so please <a href="mailto:giselvlopez8@gmail.com?subject=Feedback%20on%20Cellar%20Builder">email me</a>.</p>
